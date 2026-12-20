@@ -1,0 +1,26 @@
+name: Production Deployment
+
+on:
+  push:
+    branches:
+      - main # Der Workflow startet, sobald Code in den main-Branch gepusht wird
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Execute Deployment Script via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}         # Server IP-Adresse
+          username: ${{ secrets.SSH_USER }}     # SSH-Nutzername (z. B. ihr_runner_user)
+          key: ${{ secrets.SSH_KEY }}          # Inhalt Ihres privaten SSH-Schlüssels
+          port: ${{ secrets.SSH_PORT }}         # SSH-Port (Standard: 22)
+          script: |
+            echo "Verbindung zum Server hergestellt."
+            # Führt das Skript auf dem Server aus
+            /var/www/fractalnet/deploy.sh

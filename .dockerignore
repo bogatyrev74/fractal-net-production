@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.git
+.gitignore
+runs/
+data_raw/
+dataset_split/
+.vscode/
+.idea/

@@ -1,0 +1,9 @@
+services:
+    fractal-api:
+        build: .
+        container_name: adaptive_fractal_server
+        ports:
+            - "8000:8000"
+        restart: always
+        environment:
+            - OMP_NUM_THREADS=${OMP_NUM_THREADS:-2} # 2 Kerne, der Wert ist jedoch dynamisch und funktioniert automatisch.
